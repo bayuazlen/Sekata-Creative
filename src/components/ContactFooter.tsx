@@ -371,12 +371,19 @@ export function ContactFooter() {
                 <li><a href="#squad" className="hover:text-[#D5EF87]">The Squad</a></li>
                 <li><a href="#partners" className="hover:text-[#D5EF87]">Brand Partners</a></li>
                 <li><a href="#contact" className="hover:text-[#D5EF87]">Start a Project</a></li>
+                <li><a href="/privacy" className="hover:text-[#D5EF87]">Privacy Policy</a></li>
               </ul>
             </div>
           </div>
 
           <div className="mt-8 flex flex-col justify-between gap-4 text-[12.5px] text-white/60 sm:flex-row sm:items-center">
-            <p>© 2025–2026 Sekata Creative. All rights reserved.</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <p>© 2025–2026 Sekata Creative. All rights reserved.</p>
+              <span aria-hidden="true" className="hidden text-white/30 sm:inline">·</span>
+              <a href="/privacy" className="transition-colors hover:text-[#D5EF87]">
+                Privacy Policy
+              </a>
+            </div>
             <p>The Multiverse of Solutions · Jakarta, Indonesia</p>
           </div>
         </div>

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
-export type ActivePage = 'home' | 'calculator';
+export type ActivePage = 'home' | 'calculator' | 'privacy';
 
 interface NavbarProps {
   activePage: ActivePage;

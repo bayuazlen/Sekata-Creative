@@ -12,23 +12,28 @@ import { ShowcaseSection } from './components/ShowcaseSection';
 import { SquadAndPartners } from './components/SquadAndPartners';
 import { ContactFooter } from './components/ContactFooter';
 import { CalculatorPage } from './components/CalculatorPage';
+import { PrivacyPage } from './components/PrivacyPage';
 import { SectionSheet } from './components/SectionReveal';
 
-function getPageFromHash(): ActivePage {
-  return window.location.hash.toLowerCase().startsWith('#calculator')
-    ? 'calculator'
-    : 'home';
+function getPageFromLocation(): ActivePage {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const hash = window.location.hash.toLowerCase();
+  if (path === '/privacy' || hash.startsWith('#privacy')) return 'privacy';
+  if (path === '/calculator' || hash.startsWith('#calculator')) return 'calculator';
+  return 'home';
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<ActivePage>(() => getPageFromHash());
+  const [activePage, setActivePage] = useState<ActivePage>(() => getPageFromLocation());
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActivePage(getPageFromHash());
+    const syncRoute = () => setActivePage(getPageFromLocation());
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   useEffect(() => {
@@ -57,17 +62,26 @@ export default function App() {
   const handleNavigate = useCallback((page: ActivePage, hash?: string) => {
     if (page === 'calculator') {
       if (window.location.hash !== '#calculator') {
-        window.history.pushState(null, '', '#calculator');
+        window.history.pushState(null, '', '/#calculator');
       }
       setActivePage('calculator');
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
+    if (page === 'privacy') {
+      if (window.location.pathname !== '/privacy') {
+        window.history.pushState(null, '', '/privacy');
+      }
+      setActivePage('privacy');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
     const targetHash = hash || '#top';
-    const switchingFromCalculator = activePage !== 'home';
+    const switchingFromSubpage = activePage !== 'home';
     setActivePage('home');
-    window.history.pushState(null, '', targetHash === '#top' ? window.location.pathname : targetHash);
+    window.history.pushState(null, '', targetHash === '#top' ? '/' : `/${targetHash}`);
 
     const scrollToTarget = () => {
       if (targetHash === '#top') {
@@ -80,7 +94,7 @@ export default function App() {
       }
     };
 
-    if (switchingFromCalculator) {
+    if (switchingFromSubpage) {
       window.setTimeout(scrollToTarget, 60);
     } else {
       scrollToTarget();
@@ -95,6 +109,10 @@ export default function App() {
         {activePage === 'calculator' ? (
           <main>
             <CalculatorPage onBackHome={() => handleNavigate('home', '#top')} />
+          </main>
+        ) : activePage === 'privacy' ? (
+          <main>
+            <PrivacyPage onBackHome={() => handleNavigate('home', '#top')} />
           </main>
         ) : (
           <>
