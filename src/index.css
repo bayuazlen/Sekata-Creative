@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #020c1b;
+  --color-navy-900: #04162e;
+  --color-navy-800: #062145;
+  --color-navy-700: #082e62;
+  --color-navy-600: #0f448c;
+  --color-navy-500: #1b5db4;
+  --color-lime-600: #86a824;
+  --color-lime-500: #a8cc3e;
+  --color-lime-400: #bce053;
+  --color-lime-300: #d5ef87;
+  --color-lime-200: #e8f8b5;
+  --color-surface-light: #f4f6f8;
+  --color-surface-white: #ffffff;
+  --color-ink-dark: #071d3a;
+  --color-ink-muted: #4b5d75;
+
+  --font-display: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --sekata-navy: #082e62;
+  --sekata-navy-deep: #03152e;
+  --sekata-obsidian: #050f1e;
+  --sekata-lime: #a8cc3e;
+  --sekata-lime-soft: #d5ef87;
+  --sekata-offwhite: #f4f6f8;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: auto;
+  font-family: var(--font-sans);
+  background-color: var(--sekata-obsidian);
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Signature Cemiar-inspired luminous silk gradient fallbacks + overlays */
+.sekata-wave-mesh {
+  background:
+    radial-gradient(62% 70% at 88% 18%, rgba(168, 204, 62, 0.62) 0%, rgba(168, 204, 62, 0.14) 44%, transparent 72%),
+    radial-gradient(50% 65% at 15% 85%, rgba(15, 68, 140, 0.65) 0%, transparent 70%),
+    linear-gradient(125deg, #021227 0%, #052248 45%, #082e62 72%, #234935 100%);
+}
+
+.sekata-banner-mesh {
+  background:
+    radial-gradient(45% 110% at 12% 10%, rgba(213, 239, 135, 0.34) 0%, transparent 65%),
+    radial-gradient(50% 130% at 92% 85%, rgba(168, 204, 62, 0.58) 0%, rgba(168, 204, 62, 0.08) 55%, transparent 78%),
+    linear-gradient(108deg, #031936 0%, #082e62 52%, #194d3b 86%, #3f6f24 100%);
+}
+
+/* Subtle architectural grain overlay */
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Infinite marquee for B&W client logos */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Living Hero Banner Animations */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: scale(1.06) translate3d(-1.4%, -1.2%, 0) rotate(0.6deg);
+  }
+  66% {
+    transform: scale(1.03) translate3d(1.2%, 0.8%, 0) rotate(-0.5deg);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-14%, 12%, 0) scale(1.22);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(18%, -14%, 0) scale(1.28);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.4;
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-aurora-lime {
+  animation: auroraDriftA 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-aurora-navy {
+  animation: auroraDriftB 17s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-spin {
+  animation: orbitSpin 65s linear infinite;
+  will-change: transform;
+}
+
+.view-ambient-navy {
+  animation: auroraDriftB 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.view-ambient-lime {
+  animation: auroraDriftA 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes waveDrift {
+  0% {
+    transform: scale(1.14) translate3d(-1.5%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.2) translate3d(1.8%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1.5%, -0.8%, 0);
+  }
+}
+
+.wave-drift {
+  animation: waveDrift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-marquee {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 44s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation-duration: 90s;
+  }
+}
