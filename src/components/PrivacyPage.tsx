@@ -11,7 +11,7 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     const prevTitle = document.title;
-    document.title = 'Kebijakan Privasi — Sekata Creative Listing Manager';
+    document.title = 'Privacy Policy — Sekata Creative Listing Manager';
     return () => {
       document.title = prevTitle;
     };
@@ -61,17 +61,20 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
 
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A8CC3E]/40 bg-[#A8CC3E]/12 px-3.5 py-1 text-[11.5px] font-medium tracking-[0.04em] text-[#D5EF87]">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Terakhir diperbarui: 23 Desember 2026
+            Last updated: December 23, 2026
           </div>
 
           <h1 className="font-display text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.08] font-normal tracking-[-0.03em] text-white">
-            Kebijakan Privasi —{' '}
+            Privacy Policy —{' '}
             <span className="text-[#D5EF87]">Sekata Creative Listing Manager</span>
           </h1>
 
-          <p className="mt-5 max-w-[68ch] text-[15.5px] leading-[1.72] text-white/80">
-            Sekata Creative — Listing Manager (&ldquo;Ekstensi&rdquo;) menghormati dan
-            melindungi privasi pengguna.
+          <p className="mt-5 max-w-[70ch] text-[15.5px] leading-[1.72] text-white/80">
+            Sekata Creative — Listing Manager (&ldquo;the Extension&rdquo;) is designed to
+            help agencies, brands, and marketers manage creator (KOL) listings cleanly and
+            securely. This Privacy Policy explains how the Extension (including the
+            draggable floating panel and Target CPV evaluation introduced in version 2.9.0)
+            processes and protects your data.
           </p>
         </motion.div>
 
@@ -84,35 +87,42 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
         >
           <article className="rounded-[12px] border border-white/14 bg-[#051630]/72 p-6 backdrop-blur-xl sm:p-8">
             <h2 className="font-display text-[21px] font-medium tracking-[-0.015em] text-white">
-              <span className="mr-2.5 text-[#A8CC3E]">1.</span>Data yang Diproses
+              <span className="mr-2.5 text-[#A8CC3E]">1.</span>Information Processed
             </h2>
             <p className="mt-3.5 text-[15px] leading-[1.72] text-white/78">
-              Ketika pengguna secara aktif membuka halaman profil kreator (Instagram,
-              TikTok, YouTube, X) atau halaman Link-in-Bio (Linktree, Beacons, Desty,
-              Lynk.id, Heylink, s.id, dll.) dan menjalankan ekstensi, Ekstensi hanya
-              membaca informasi yang tampil secara publik di halaman tersebut, seperti:
+              When a user actively opens a creator profile (such as Instagram, TikTok,
+              YouTube, or X) or a Link-in-Bio page and runs the Extension, it only reads
+              publicly visible information from that page:
             </p>
             <ul className="mt-4 space-y-2.5 text-[14.5px] leading-[1.68] text-white/78">
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
                 <span>
-                  Username, nama display, link profil, jumlah followers, teks bio, lokasi
-                  (jika tertulis di bio), dan tautan bio.
+                  Platform, username, display name, profile URL, follower count, bio text,
+                  and location (if publicly listed in the bio).
                 </span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
                 <span>
-                  Kontak bisnis publik yang tertulis di bio atau Link-in-Bio
-                  (email/WhatsApp).
+                  Public bio links (multi-links, including business contact and social
+                  media links) and publicly listed business contacts (email or WhatsApp
+                  number).
                 </span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
                 <span>
-                  Angka views, likes, komentar, share, serta tanggal posting dari konten
-                  non-pinned terbaru untuk menghitung metrik performa (ER, VFR, estimasi
-                  CPV/CPE).
+                  Views, likes, comments, shares, and recent post dates from non-pinned
+                  content to calculate performance metrics (ER, VFR, Grade, Est. CPV, and
+                  Est. CPE).
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
+                <span>
+                  Manual user inputs such as talent Rate Card and Target CPV for campaign
+                  budget comparison.
                 </span>
               </li>
             </ul>
@@ -120,15 +130,15 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
 
           <article className="rounded-[12px] border border-white/14 bg-[#051630]/72 p-6 backdrop-blur-xl sm:p-8">
             <h2 className="font-display text-[21px] font-medium tracking-[-0.015em] text-white">
-              <span className="mr-2.5 text-[#A8CC3E]">2.</span>Penyimpanan Data (100% Lokal)
+              <span className="mr-2.5 text-[#A8CC3E]">2.</span>Data Storage (100% Local)
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14.5px] leading-[1.68] text-white/78">
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
                 <span>
-                  Seluruh daftar KOL dan preferensi pengguna (bahasa ID/EN dan jumlah
-                  sampel video 5/10/15) disimpan secara lokal di browser pengguna
-                  menggunakan{' '}
+                  All saved KOL listings (including Rate Card and Target CPV values),
+                  language preferences (ID / EN), and video sample settings (5 / 10 / 15)
+                  are stored strictly on the user&apos;s device via{' '}
                   <code className="rounded bg-white/10 px-1.5 py-0.5 text-[13px] text-[#D5EF87]">
                     chrome.storage.local
                   </code>
@@ -138,11 +148,12 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
                 <span>
-                  Fitur ekspor Excel (
+                  The floating panel, scoring/Target CPV calculations, and Excel (
                   <code className="rounded bg-white/10 px-1.5 py-0.5 text-[13px] text-[#D5EF87]">
                     .xlsx
                   </code>
-                  ) dan CSV dijalankan sepenuhnya secara lokal di perangkat pengguna.
+                  ) exports run completely inside the user&apos;s browser with no external
+                  servers.
                 </span>
               </li>
             </ul>
@@ -150,22 +161,21 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
 
           <article className="rounded-[12px] border border-white/14 bg-[#051630]/72 p-6 backdrop-blur-xl sm:p-8">
             <h2 className="font-display text-[21px] font-medium tracking-[-0.015em] text-white">
-              <span className="mr-2.5 text-[#A8CC3E]">3.</span>Pembagian &amp; Pengiriman Data
+              <span className="mr-2.5 text-[#A8CC3E]">3.</span>Data Sharing &amp; Transmission
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14.5px] leading-[1.68] text-white/78">
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
                 <span>
-                  Ekstensi <strong>TIDAK</strong> mengumpulkan, mengirim, menyimpan, atau
-                  menjual data pengguna ke server eksternal milik pengembang maupun pihak
-                  ketiga.
+                  The Extension does not collect, transmit, store, or sell user data or KOL
+                  lists to any external developer or third-party servers.
                 </span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
                 <span>
-                  Ekstensi <strong>TIDAK</strong> menggunakan kode jarak jauh (remote code)
-                  atau pelacak iklan (analytics/tracking).
+                  The Extension does not load remote code, display ads, or use third-party
+                  analytics/tracking scripts.
                 </span>
               </li>
             </ul>
@@ -173,7 +183,7 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
 
           <article className="rounded-[12px] border border-white/14 bg-[#051630]/72 p-6 backdrop-blur-xl sm:p-8">
             <h2 className="font-display text-[21px] font-medium tracking-[-0.015em] text-white">
-              <span className="mr-2.5 text-[#A8CC3E]">4.</span>Izin yang Digunakan
+              <span className="mr-2.5 text-[#A8CC3E]">4.</span>Browser Permissions Used
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14.5px] leading-[1.68] text-white/78">
               <li className="flex gap-3">
@@ -185,9 +195,10 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
                   &amp;{' '}
                   <code className="rounded bg-white/10 px-1.5 py-0.5 text-[13px] text-[#D5EF87]">
                     scripting
-                  </code>
-                  : Membaca informasi publik pada tab aktif saat pengguna menggunakan fitur
-                  tarik data.
+                  </code>{' '}
+                  — Reads public profile details from the active tab and renders the
+                  draggable, minimizable floating panel when the user clicks the Extension
+                  icon.
                 </span>
               </li>
               <li className="flex gap-3">
@@ -195,8 +206,9 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
                 <span>
                   <code className="rounded bg-white/10 px-1.5 py-0.5 text-[13px] text-[#D5EF87]">
                     storage
-                  </code>
-                  : Menyimpan daftar KOL dan pengaturan pengguna secara lokal.
+                  </code>{' '}
+                  — Saves KOL listings, Rate Card/Target CPV inputs, and user preferences
+                  locally inside Chrome.
                 </span>
               </li>
               <li className="flex gap-3">
@@ -208,39 +220,56 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
                   &amp;{' '}
                   <code className="rounded bg-white/10 px-1.5 py-0.5 text-[13px] text-[#D5EF87]">
                     sidePanel
-                  </code>
-                  : Mendeteksi URL tab aktif serta menampilkan Ekstensi pada Side Panel
-                  atau layar penuh.
+                  </code>{' '}
+                  — Detects the active tab URL and offers optional views in Chrome&apos;s
+                  Side Panel or full-screen dashboard.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8CC3E]" />
+                <span>
+                  <code className="rounded bg-white/10 px-1.5 py-0.5 text-[13px] text-[#D5EF87]">
+                    host_permissions
+                  </code>{' '}
+                  — Enables reading public creator profile pages and scanning public
+                  business contacts on Link-in-Bio services linked from the creator&apos;s
+                  bio.
                 </span>
               </li>
             </ul>
+            <p className="mt-5 rounded-[8px] border border-[#A8CC3E]/25 bg-[#A8CC3E]/8 px-4 py-3 text-[13.5px] leading-[1.65] text-[#E6F4BC]">
+              <strong>Note:</strong> As of version 2.9.0, the Extension does not request{' '}
+              <code className="rounded bg-white/10 px-1.5 py-0.5 text-[12.5px] text-[#D5EF87]">
+                optional_host_permissions
+              </code>{' '}
+              and does not access domains outside the manifest&apos;s declared host list.
+            </p>
           </article>
 
           <article className="rounded-[12px] border border-white/14 bg-[#051630]/72 p-6 backdrop-blur-xl sm:p-8">
             <h2 className="font-display text-[21px] font-medium tracking-[-0.015em] text-white">
-              <span className="mr-2.5 text-[#A8CC3E]">5.</span>Penghapusan Data
+              <span className="mr-2.5 text-[#A8CC3E]">5.</span>Data Deletion &amp; Control
             </h2>
             <p className="mt-3.5 text-[15px] leading-[1.72] text-white/78">
-              Pengguna dapat menghapus seluruh data yang tersimpan kapan saja melalui
-              tombol &ldquo;Hapus&rdquo; / &ldquo;Clear&rdquo; di dalam Ekstensi atau
-              dengan menghapus Ekstensi dari Chrome.
+              Users have full control over all stored data. You can delete saved listings
+              anytime using the delete/reset controls inside the Extension, or remove all
+              data by uninstalling the Extension from Chrome.
             </p>
           </article>
 
           <article className="rounded-[12px] border border-[#A8CC3E]/35 bg-gradient-to-br from-[#082E62]/75 to-[#1F4A2D]/60 p-6 backdrop-blur-xl sm:p-8">
             <h2 className="font-display text-[21px] font-medium tracking-[-0.015em] text-white">
-              <span className="mr-2.5 text-[#A8CC3E]">6.</span>Kontak
+              <span className="mr-2.5 text-[#A8CC3E]">6.</span>Policy Updates &amp; Contact
             </h2>
             <p className="mt-3.5 text-[15px] leading-[1.72] text-white/82">
-              Pertanyaan terkait Kebijakan Privasi ini dapat menghubungi:
-            </p>
-            <p className="mt-2 text-[15.5px] font-medium text-white">
-              Sekata Creative —{' '}
+              Any future changes to this policy will be reflected by updating the
+              &ldquo;Last updated&rdquo; date above. For privacy inquiries, please contact
+              us via our official website:{' '}
               <a
                 href="https://sekata-creative.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#D5EF87] underline decoration-[#A8CC3E]/60 underline-offset-4 transition-colors hover:text-white"
+                className="font-medium text-[#D5EF87] underline decoration-[#A8CC3E]/60 underline-offset-4 transition-colors hover:text-white"
               >
                 https://sekata-creative.vercel.app/
               </a>
@@ -251,7 +280,7 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
         {/* Subtle footer */}
         <footer className="mt-14 flex flex-col justify-between gap-3 border-t border-white/12 pt-8 text-[12.5px] text-white/55 sm:flex-row sm:items-center">
           <p>© 2025–2026 Sekata Creative. All rights reserved.</p>
-          <p>Kebijakan Privasi · Sekata Creative Listing Manager</p>
+          <p>Privacy Policy · Sekata Creative Listing Manager</p>
         </footer>
       </div>
     </section>
