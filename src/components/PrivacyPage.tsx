@@ -266,12 +266,12 @@ export function PrivacyPage({ onBackHome }: PrivacyPageProps) {
               &ldquo;Last updated&rdquo; date above. For privacy inquiries, please contact
               us via our official website:{' '}
               <a
-                href="https://sekata-creative.vercel.app/"
+                href="https://www.sekatacreative.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-[#D5EF87] underline decoration-[#A8CC3E]/60 underline-offset-4 transition-colors hover:text-white"
               >
-                https://sekata-creative.vercel.app/
+                https://www.sekatacreative.com/
               </a>
             </p>
           </article>

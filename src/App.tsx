@@ -23,8 +23,44 @@ function getPageFromLocation(): ActivePage {
   return 'home';
 }
 
+const PAGE_SEO: Record<ActivePage, { canonical: string; description: string }> = {
+  home: {
+    canonical: 'https://www.sekatacreative.com/',
+    description:
+      'Sekata Creative is your one-stop creative agency for KOL & Talent Management, Event Organizer, Production House, Hard Production, Social Media Management, Livestream, and Massive Campaigns.',
+  },
+  extension: {
+    canonical: 'https://www.sekatacreative.com/extension',
+    description:
+      'Sekata Creative — Listing Manager Chrome Extension. Rekap data kreator (KOL), hitung performa konten non-pinned (ER, VFR, Est. CPV/CPE), dan export ke Excel (.xlsx) rapi langsung dari browser.',
+  },
+  privacy: {
+    canonical: 'https://www.sekatacreative.com/privacy',
+    description:
+      'Privacy Policy for Sekata Creative — Listing Manager Chrome Extension. 100% local storage in chrome.storage.local with no external data transmission.',
+  },
+};
+
 export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>(() => getPageFromLocation());
+
+  useEffect(() => {
+    const seo = PAGE_SEO[activePage];
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.href = seo.canonical;
+
+    const ogUrlEl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.content = seo.canonical;
+
+    const descEl = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (descEl) descEl.content = seo.description;
+
+    const ogDescEl = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    if (ogDescEl) ogDescEl.content = seo.description;
+
+    const twDescEl = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]');
+    if (twDescEl) twDescEl.content = seo.description;
+  }, [activePage]);
 
   useEffect(() => {
     const syncRoute = () => setActivePage(getPageFromLocation());
