@@ -347,7 +347,7 @@ export function ContactFooter() {
                 <li><a href="#services" className="hover:text-[#D5EF87]">Social Media</a></li>
                 <li><a href="#services" className="hover:text-[#D5EF87]">Livestream</a></li>
                 <li><a href="#services" className="hover:text-[#D5EF87]">Massive Campaign</a></li>
-                <li><a href="#calculator" className="text-[#D5EF87] hover:text-white">ER &amp; Views Calculator</a></li>
+                <li><a href="/extension" className="text-[#D5EF87] hover:text-white">Listing Manager Extension</a></li>
               </ul>
             </div>
 

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
-export type ActivePage = 'home' | 'calculator' | 'privacy';
+export type ActivePage = 'home' | 'extension' | 'privacy';
 
 interface NavbarProps {
   activePage: ActivePage;
@@ -17,7 +17,7 @@ const NAV_LINKS: { label: string; href: string; page: ActivePage }[] = [
   { label: 'Services', href: '#services', page: 'home' },
   { label: 'Showcase', href: '#showcase', page: 'home' },
   { label: 'The Squad', href: '#squad', page: 'home' },
-  { label: 'ER Calculator', href: '#calculator', page: 'calculator' },
+  { label: 'Extension', href: '/extension', page: 'extension' },
 ];
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
@@ -105,7 +105,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           >
             {NAV_LINKS.map((link) => {
               const isActive =
-                link.page === 'calculator' && activePage === 'calculator';
+                link.page === 'extension' && activePage === 'extension';
               return (
                 <a
                   key={link.href}
@@ -114,7 +114,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     handleLinkClick(
                       e,
                       link.page,
-                      link.page === 'home' ? link.href : '#calculator',
+                      link.page === 'home' ? link.href : '/extension',
                     )
                   }
                   className={`text-[13.5px] transition-colors ${
@@ -164,7 +164,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
               {NAV_LINKS.map((link) => {
                 const isActive =
-                  link.page === 'calculator' && activePage === 'calculator';
+                  link.page === 'extension' && activePage === 'extension';
                 return (
                   <a
                     key={link.href}
@@ -173,7 +173,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                       handleLinkClick(
                         e,
                         link.page,
-                        link.page === 'home' ? link.href : '#calculator',
+                        link.page === 'home' ? link.href : '/extension',
                       )
                     }
                     className={`border-b border-white/10 py-3 text-[16px] transition-colors ${

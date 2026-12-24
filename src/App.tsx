@@ -11,7 +11,7 @@ import { ImpactBanner } from './components/ImpactBanner';
 import { ShowcaseSection } from './components/ShowcaseSection';
 import { SquadAndPartners } from './components/SquadAndPartners';
 import { ContactFooter } from './components/ContactFooter';
-import { CalculatorPage } from './components/CalculatorPage';
+import { ExtensionPage } from './components/ExtensionPage';
 import { PrivacyPage } from './components/PrivacyPage';
 import { SectionSheet } from './components/SectionReveal';
 
@@ -19,7 +19,7 @@ function getPageFromLocation(): ActivePage {
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
   const hash = window.location.hash.toLowerCase();
   if (path === '/privacy' || hash.startsWith('#privacy')) return 'privacy';
-  if (path === '/calculator' || hash.startsWith('#calculator')) return 'calculator';
+  if (path === '/extension' || hash.startsWith('#extension')) return 'extension';
   return 'home';
 }
 
@@ -60,11 +60,11 @@ export default function App() {
   }, [activePage]);
 
   const handleNavigate = useCallback((page: ActivePage, hash?: string) => {
-    if (page === 'calculator') {
-      if (window.location.hash !== '#calculator') {
-        window.history.pushState(null, '', '/#calculator');
+    if (page === 'extension') {
+      if (window.location.pathname !== '/extension') {
+        window.history.pushState(null, '', '/extension');
       }
-      setActivePage('calculator');
+      setActivePage('extension');
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -106,9 +106,12 @@ export default function App() {
       <div className="min-h-screen bg-[#031126] text-white">
         <Navbar activePage={activePage} onNavigate={handleNavigate} />
 
-        {activePage === 'calculator' ? (
+        {activePage === 'extension' ? (
           <main>
-            <CalculatorPage onBackHome={() => handleNavigate('home', '#top')} />
+            <ExtensionPage
+              onBackHome={() => handleNavigate('home', '#top')}
+              onOpenPrivacy={() => handleNavigate('privacy')}
+            />
           </main>
         ) : activePage === 'privacy' ? (
           <main>
