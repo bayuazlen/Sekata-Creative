@@ -563,7 +563,7 @@ export const SQUAD_MEMBERS: SquadMember[] = [
   {
     id: 'shynta',
     index: '02',
-    name: 'Shynta Puspita Sari',
+    name: 'Shynta Puspitasari',
     role: 'Director & Chief of Business',
     shortRole: 'Business',
     quote: 'Every success story begins with no clients, no support, and no result.',
