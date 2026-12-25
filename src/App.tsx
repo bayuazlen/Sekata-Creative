@@ -27,7 +27,7 @@ const PAGE_SEO: Record<ActivePage, { canonical: string; description: string }> =
   home: {
     canonical: 'https://www.sekatacreative.com/',
     description:
-      'Sekata Creative is your one-stop creative agency for KOL & Talent Management, Event Organizer, Production House, Hard Production, Social Media Management, Livestream, and Massive Campaigns.',
+      'Sekata Creative is a one-stop creative agency in Jakarta, Indonesia (est. 2023) for KOL & Talent Management, Event Organizer, Production House, Hard Production, Social Media Management, Livestream Production, and Massive Campaigns.',
   },
   extension: {
     canonical: 'https://www.sekatacreative.com/extension',
